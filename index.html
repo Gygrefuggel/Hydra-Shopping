@@ -66,6 +66,10 @@ input.ctl{min-width:260px}
 .ico.photo{height:130px;justify-content:center}
 .ico img{max-height:100%;max-width:100%;width:auto;border-radius:4px;background:#fff;display:block}
 .dlg .pic{display:block;max-width:100%;max-height:300px;margin:12px auto 0;border-radius:4px;background:#fff}
+.thumbs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 0}
+.thumbs .th{padding:0;width:56px;height:56px;border:2px solid var(--line);border-radius:4px;background:#fff;cursor:pointer;overflow:hidden}
+.thumbs .th[aria-pressed="true"]{border-color:var(--leather)}
+.thumbs .th img{width:100%;height:100%;object-fit:contain;display:block}
 .ico svg{height:100%;width:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .item h3{margin:0;font-size:1.2rem;line-height:1.15}
 .item .cat{color:var(--leather);font:500 .9rem "Archivo Narrow",Arial,sans-serif}
@@ -163,8 +167,10 @@ const P=[{n:"Steel Longsword",c:"Weapons",p:320,w:1.5,l:120,b:"Steel longsword f
  {n:"1000N HEMA Mask",c:"Protections",p:110,w:0.9,l:0,b:"Fencing mask rated to 1000 N for sparring with blunt swords.",s:[["Rating","1000 N"],["Weight","0.9 kg"],["Mesh","Stainless steel"],["Padding","Removable, washable"],["Sizes","S, M, L"]]},
  {n:"1600N HEMA Mask",c:"Protections",p:150,w:0.95,l:0,b:"Fencing mask rated to 1600 N with back-of-head protection for heavy sparring.",s:[["Rating","1600 N"],["Weight","0.95 kg"],["Mesh","Stainless steel"],["Padding","Removable, washable"],["Sizes","S, M, L"]]},
  {n:"Gabriels",c:"Protections",p:0,w:0,l:0,b:"HEMA sparring gloves. Specs to be added.",s:[]},
- {n:"St. Georges",c:"Protections",p:0,w:0,l:0,b:"HEMA sparring gloves. Specs to be added.",s:[]},
- {n:"Michael",c:"Protections",p:0,w:0,l:0,b:"HEMA sparring gloves. Specs to be added.",s:[]},
+ {n:"Gabriels 2.5",c:"Protections",p:0,w:0,l:0,b:"HEMA sparring gloves. Specs to be added.",s:[],imgs:["images/protections/gabriels-2-5-1.webp","images/protections/gabriels-2-5-2.webp","images/protections/gabriels-2-5-3.webp"]},
+ {n:"St. Georges",c:"Protections",p:0,w:0,l:0,b:"HEMA sparring gloves. ONLY SUITABLE FOR ONE HANDED WEAPONS.",s:[],img:"images/protections/st-georges.webp"},
+ {n:"Michael",c:"Protections",p:0,w:0,l:0,b:"HEMA sparring gloves. Suitable for all weapons, albeit a little clunky on weapons with small guards.",s:[],imgs:["images/protections/michael-1.webp","images/protections/michael-2.webp"]},
+ {n:"Raphael",c:"Protections",p:0,w:0,l:0,b:"HEMA sparring gloves. Suitable for all weapons.",s:[],img:"images/protections/raphael.webp"},
  {n:"Mittens",c:"Protections",p:0,w:0,l:0,b:"HEMA sparring gloves. Specs to be added.",s:[]},
  {n:"Unc Trí's Gloves",c:"Protections",p:0,w:0,l:0,b:"HEMA sparring gloves. Specs to be added.",s:[]},
  {n:"Exotic Weapon [CUSTOM]",c:"Weapons",h:"custom",p:0,w:0,l:0,b:"Custom exotic weapon. Details to be added.",s:[]},
@@ -174,6 +180,8 @@ const P=[{n:"Steel Longsword",c:"Weapons",p:320,w:1.5,l:120,b:"Steel longsword f
  {n:"CHFG Greaves",c:"Protections",p:0,w:0,l:0,b:"HEMA shin greaves. Specs to be added.",s:[]},
  {n:"Unc Trí's Vambrace",c:"Protections",p:0,w:0,l:0,b:"HEMA forearm vambrace. Specs to be added.",s:[]},
  {n:"Elbow Protections",c:"Protections",p:0,w:0,l:0,b:"HEMA elbow protection. Specs to be added.",s:[]},
+ {n:"Steel Gorget",c:"Protections",p:0,w:0,l:0,b:"HEMA steel gorget for neck protection. Specs to be added.",s:[]},
+ {n:"Gorget",c:"Protections",p:0,w:0,l:0,b:"HEMA gorget for neck protection. Specs to be added.",s:[]},
  {n:"Kuki",c:"Misc",p:0,w:0,l:0,b:"Details to be added.",s:[]},
  {n:"Plastron",c:"Protections",p:0,w:0,l:0,b:"Chest plastron for HEMA sparring. Specs to be added.",s:[],img:"data:image/webp;base64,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"}];
 const ICON={
@@ -187,6 +195,8 @@ const ICON={
 };
 P.forEach(x=>{if(x.c==="Weapons"&&!x.h)x.h=/shield|buckler|rotella|dagger|\bsai\b/i.test(x.n)?"off-hand":/longsword|nodachi|katana|tachi/i.test(x.n)?"two-handed":"one-handed"});
 const lab=x=>x.h?x.h[0].toUpperCase()+x.h.slice(1):x.c;
+const pics=x=>x.imgs&&x.imgs.length?x.imgs:(x.img?[x.img]:[]);
+const gallery=x=>{const a=pics(x);if(!a.length)return"";return`<img class="pic" id="mainpic" src="${esc(a[0])}" alt="${esc(x.n)}">`+(a.length>1?`<div class="thumbs">${a.map((u,k)=>`<button type="button" class="th" data-k="${k}" aria-label="Photo ${k+1} of ${a.length}" aria-pressed="${k?"false":"true"}"><img src="${esc(u)}" alt=""></button>`).join("")}</div>`:"")};
 const cats=["All",...new Set(P.map(x=>x.c))];
 let cat="All";
 const $=id=>document.getElementById(id);
@@ -198,7 +208,7 @@ function render(){
   r.sort((a,b)=>{const k=s==="name"?"":s;const d=k?(b.n.toLowerCase().includes(k)-a.n.toLowerCase().includes(k)):0;return d||a.n.localeCompare(b.n)});
   $("count").textContent=r.length+(r.length===1?" item":" items");
   $("grid").innerHTML=r.length?r.map(x=>`<button class="item" data-i="${x.i}">
-    <div class="ico${x.img?" photo":""}">${x.img?`<img src="${x.img}" alt="${esc(x.n)}">`:ICON[x.c]}</div>
+    <div class="ico${pics(x)[0]?" photo":""}">${pics(x)[0]?`<img src="${esc(pics(x)[0])}" alt="${esc(x.n)}">`:ICON[x.c]}</div>
     <h3>${esc(x.n)}</h3>
     <div class="cat">${esc(lab(x))}</div>
     <dl>${x.w?`<dt>Weight</dt><dd>${x.w} kg</dd>`:""}${x.l?`<dt>Length</dt><dd>${x.l} cm</dd>`:""}</dl>
@@ -207,17 +217,23 @@ function render(){
 
 $("q").addEventListener("input",render);
 $("sort").addEventListener("change",render);
-$("grid").addEventListener("click",e=>{
-  const b=e.target.closest(".item");if(!b)return;
-  const x=P[+b.dataset.i],d=$("dlg");
+const slug=x=>x.n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+function show(i){
+  const x=P[i],d=$("dlg");
   d.innerHTML=`<div class="dlg"><h2 id="dt">${esc(x.n)}</h2>
-    <div class="cat ui" style="color:var(--leather)">${esc(lab(x))}</div>${x.img?`<img class="pic" src="${x.img}" alt="${esc(x.n)}">`:""}<p style="margin:6px 0 0">${esc(x.b)}</p>
+    <div class="cat ui" style="color:var(--leather)">${esc(lab(x))}</div>${gallery(x)}<p style="margin:6px 0 0">${esc(x.b)}</p>
     <table>${x.s.map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join("")}</table>
     <div class="row"><strong class="ui" style="font-size:1.4rem">${x.p?"$"+x.p:"Price on request"}</strong>
-    <span><a class="btn" href="mailto:shop@example.com?subject=${encodeURIComponent("Enquiry: "+x.n)}">Ask about this item</a>
+    <span><button type="button" class="btn" id="cp">Copy item link</button>
     <button class="btn alt" id="x">Close</button></span></div></div>`;
+  d.querySelectorAll(".th").forEach(b=>b.onclick=()=>{$("mainpic").src=pics(x)[+b.dataset.k];d.querySelectorAll(".th").forEach(o=>o.setAttribute("aria-pressed",String(o===b)))});
+  $("cp").onclick=async()=>{const u=location.href.split("#")[0]+"#item-"+slug(x),c=$("cp");try{await navigator.clipboard.writeText(u)}catch(_){const t=document.createElement("textarea");t.value=u;d.appendChild(t);t.select();try{document.execCommand("copy")}catch(_){}t.remove()}c.textContent="Link copied";setTimeout(()=>{c.textContent="Copy item link"},1800)};
+  if(d.open)d.close();
   d.showModal();$("x").onclick=()=>d.close();
-});
+}
+$("grid").addEventListener("click",e=>{const b=e.target.closest(".item");if(b)show(+b.dataset.i)});
+function openFromHash(){const m=location.hash.match(/^#item-(.+)$/);if(!m)return;const i=P.findIndex(x=>slug(x)===m[1]);if(i>=0)show(i)}
+window.addEventListener("hashchange",openFromHash);
 $("dlg").addEventListener("click",e=>{if(e.target.id==="dlg")e.target.close()});
 const MENU={
  weapons:[{t:"Weapons",c:"Weapons",l:[["All weapons",""],["One-handed","one-handed"],["Two-handed","two-handed"],["Off-hand","off-hand"],["Shield","shield"]]},
@@ -241,7 +257,7 @@ $("mega").addEventListener("click",e=>{
 });
 document.addEventListener("click",e=>{if(open&&!e.target.closest("header.top"))closeMega()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&open){const m=open;closeMega();document.querySelector(`#nav button[data-m="${m}"]`).focus()}});
-chips();render();
+chips();render();openFromHash();
 </script>
 </body>
 </html>
